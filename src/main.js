@@ -1,5 +1,5 @@
 /**
- * 연말정산·연금 계산기 — 화면 로직
+ * 월급·연금 실수령 계산기 — 화면 로직 (2026년 공개 요율·세율표 기준 참고용)
  * ------------------------------------------------------------------
  *   tax-rules.js 2026년 세법·요율 (단일 출처)
  *   calc.js      순수 계산 함수
@@ -234,7 +234,7 @@ function row(label, value, cls = '') {
 const group = (label) => `<div class="row-group">${label}</div>`;
 const tip = (tone, html) => `<div class="tip ${tone}">${html}</div>`;
 
-/* ─────────────────────── 연말정산 렌더 ────────────────────────── */
+/* ─────────────────────── 월급 실수령 참고 렌더 ────────────────────────── */
 function renderYearEnd() {
   const r = yearEndSettlement({
     gross: state.gross,
@@ -253,7 +253,7 @@ function renderYearEnd() {
   amountEl.textContent = fmtWon(Math.abs(r.refund));
   amountEl.classList.toggle('is-refund', isRefund);
   amountEl.classList.toggle('is-due', !isRefund);
-  $('ye-label').textContent = isRefund ? '예상 환급액' : '예상 추가납부액';
+  $('ye-label').textContent = isRefund ? '예상 차액 (돌려받을 금액)' : '예상 차액 (더 낼 수 있는 금액)';
   $('ye-sub').textContent = `결정세액 ${fmtWon(r.totalTax)} (국세 ${fmtWon(r.finalTax)} + 지방세) · 기납부 ${fmtWon(
     r.prepaid,
   )}${r.prepaidEstimated ? '(추정)' : ''}`;
@@ -313,14 +313,14 @@ function renderYearEnd() {
   rows.push(row('기납부세액', fmtWon(r.prepaid)));
   rows.push(
     row(
-      isRefund ? '예상 환급액' : '예상 추가납부액',
+      isRefund ? '예상 차액 (돌려받을 금액)' : '예상 차액 (더 낼 수 있는 금액)',
       fmtWon(Math.abs(r.refund)),
       `total ${isRefund ? 'emphasis' : 'emphasis-due'}`,
     ),
   );
   $('ye-rows').innerHTML = rows.join('');
 
-  // 절세 포인트
+  // 참고 포인트
   const tips = [];
   if (room > 0) {
     let msg = `연금계좌에 <b>${fmtWon(room)}</b>을 더 넣으면 세금이 <b>${fmtWon(
@@ -329,7 +329,7 @@ function renderYearEnd() {
     if (r.savings.pensionRoomUsableValue < r.savings.pensionRoomValue) {
       msg += ` 다만 지금은 낼 세금이 <b>${fmtWon(
         r.savings.remainingCreditRoom,
-      )}</b> 남아 실제 절세는 <b>${fmtWon(r.savings.pensionRoomUsableValue)}</b>까지예요.`;
+      )}</b> 남아 실제로 줄어드는 금액은 <b>${fmtWon(r.savings.pensionRoomUsableValue)}</b>까지예요.`;
       tips.push(tip('warn', msg));
     } else {
       tips.push(tip('good', msg));
@@ -381,7 +381,7 @@ function renderYearEnd() {
   return r;
 }
 
-/* ─────────────────── 보상형 광고: 맞춤 절세 플랜 ───────────────── */
+/* ─────────────────── 보상형 광고: 내 조건 맞춤 참고안 ───────────────── */
 const ads = createAdManager();
 let planUnlocked = store.get(K.plan, '') === todayKey();
 let lastYearEnd = null;
@@ -402,7 +402,7 @@ function renderPlan(r) {
       t: `연금계좌 ${fmtWon(savings.pensionRoom)} 채우기`,
       d: `세액공제 여력 ${fmtWon(
         Math.min(savings.pensionRoom * pensionCredit.rate, savings.remainingCreditRoom),
-      )} · 지방소득세까지 약 ${fmtWon(savings.pensionRoomUsableValue)} 절세 · 12/31 마감`,
+      )} · 지방소득세 포함 세금 약 ${fmtWon(savings.pensionRoomUsableValue)} 감소 · 12/31 마감`,
     });
   } else {
     items.push({ t: '연금계좌 한도 소진', d: '900만 원을 채웠습니다. 내년 1월 납입은 2027년 공제로 잡힙니다.' });
@@ -434,9 +434,9 @@ function renderPlan(r) {
 
   items.push({
     t: '예상 결과',
-    d: `결정세액 ${fmtWon(result.totalTax)} · ${result.refund >= 0 ? '환급' : '추가납부'} ${fmtWon(
+    d: `결정세액 ${fmtWon(result.totalTax)} · ${result.refund >= 0 ? '돌려받을 금액' : '더 낼 수 있는 금액'} ${fmtWon(
       Math.abs(result.refund),
-    )} · 추가 절세 여지 ${fmtWon(savings.pensionRoomUsableValue)}`,
+    )} · 추가 감소 여지 ${fmtWon(savings.pensionRoomUsableValue)}`,
   });
 
   list.innerHTML = items
@@ -602,7 +602,7 @@ function renderPension() {
           p.useCombined ? 'good' : 'warn',
           `사적연금이 연 1,500만 원을 넘어 전액이 16.5% 또는 종합과세 대상입니다. 계산 결과 <b>${
             p.useCombined ? '종합과세' : '16.5% 분리과세'
-          }</b>가 ${fmtWon(diff)} 유리합니다. 5월 종합소득세 신고에서 선택할 수 있어요.`,
+          }</b>가 ${fmtWon(diff)} 유리합니다. 5월 종합소득세 정산에서 선택할 수 있어요.`,
         ),
       );
     }
@@ -639,7 +639,7 @@ function renderPension() {
       tip(
         'info',
         `${nb.age}세가 되면 사적연금 세율이 <b>${pct(nb.rate)}</b>로 낮아집니다${
-          saving ? ` (연 약 ${fmtWon(saving)} 절세)` : ''
+          saving ? ` (연 약 ${fmtWon(saving)} 감소)` : ''
         }.`,
       ),
     );
@@ -658,7 +658,7 @@ function renderPension() {
 /* ───────────────────────── 기준 안내 ──────────────────────────── */
 function paintFootNotes() {
   const updated = RULES.asOf.replace(/-/g, '.');
-  $('sub-line').textContent = `${RULES.year}년 귀속 세법 · 4대보험 요율 기준 (${updated} 확인)`;
+  $('sub-line').textContent = `${RULES.year}년 공개 요율·세율표 기준 · 참고용 (${updated} 확인)`;
   $('head-badge').textContent = `${RULES.year}`;
 
   $('ye-foot').innerHTML = `* ${RULES.year}년 귀속 기준. 근로소득공제·기본세율·근로소득세액공제·연금계좌 세액공제(900만 원)·신용카드 공제(자녀 수별 한도)는 국세청·법령 원문에서 확인했습니다. 4대보험은 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(3.595%), 장기요양 0.9448%, 고용보험 0.9%를 적용했습니다. 의료비·교육비·기부금·월세·자녀세액공제, 주택자금공제, 부양가족 요건 심사는 반영하지 않은 참고용 계산입니다.`;

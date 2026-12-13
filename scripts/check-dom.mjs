@@ -49,8 +49,8 @@ await import(`${root}/src/main.js`);
 await new Promise((r) => setTimeout(r, 60));
 
 /* 1. 기본 화면(총급여 5,000만 · 부양가족 1 · 연금저축 600만 + IRP 300만) */
-eq('기본 환급 라벨', text('ye-label'), '예상 환급액');
-eq('기본 환급액', text('ye-amount'), '1,794,375원');
+eq('기본 차액 라벨', text('ye-label'), '예상 차액 (돌려받을 금액)');
+eq('기본 차액', text('ye-amount'), '1,794,375원');
 eq('기본 결정세액', text('ye-final'), '932,445원');
 eq('기본 지방소득세', text('ye-local'), '93,245원');
 ok('계산 내역 렌더', $('ye-rows').innerHTML.includes('과세표준'));
@@ -74,7 +74,7 @@ window.document.querySelector('[data-step="dependents"][data-delta="1"]').dispat
 await new Promise((r) => setTimeout(r, 30));
 eq('부양가족 +1', Number($('ye-dependents').value), depBefore + 1);
 
-/* 4. 기납부세액 직접 입력 → 환급액 = 기납부 - 결정세액 */
+/* 4. 기납부세액 직접 입력 → 차액 = 기납부 - 결정세액 */
 const prepaid = $('ye-prepaid');
 prepaid.value = '3000000';
 prepaid.dispatchEvent(new window.Event('input', { bubbles: true }));

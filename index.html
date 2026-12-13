@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)" />
-    <title>연말정산·연금 계산기</title>
+    <title>월급·연금 실수령 계산기</title>
     <meta
       name="description"
-      content="2026년 귀속 세법과 4대보험 요율로 연말정산 예상 환급액과 연금계좌 절세액, 국민연금·IRP 세후 실수령액을 계산합니다."
+      content="공개된 2026년 4대보험 요율과 표준 세율표로 월급·연금의 예상 실수령액을 참고용으로 계산해 보는 개인 시뮬레이터입니다. 자문·대행 서비스가 아닙니다."
     />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
@@ -16,21 +16,21 @@
     <div class="wrap">
       <header>
         <div class="head-text">
-          <h1 class="title">💰 연말정산·연금 계산기</h1>
-          <div class="sub" id="sub-line">2026년 귀속 세법 · 4대보험 요율 기준</div>
+          <h1 class="title">💰 월급·연금 실수령 계산기</h1>
+          <div class="sub" id="sub-line">2026년 공개 요율·세율표 기준 · 참고용</div>
         </div>
         <span class="badge" id="head-badge">2026</span>
       </header>
 
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="yearend" role="tab" aria-selected="true">연말정산 환급</button>
-        <button class="tab-btn" data-tab="pension" role="tab" aria-selected="false">실수령 연금</button>
+        <button class="tab-btn active" data-tab="yearend" role="tab" aria-selected="true">월급 실수령 참고</button>
+        <button class="tab-btn" data-tab="pension" role="tab" aria-selected="false">연금 실수령 참고</button>
       </div>
 
-      <!-- ───────────────── 탭 1: 연말정산 ───────────────── -->
+      <!-- ───────────── 탭 1: 월급 실수령 참고 ───────────── -->
       <div class="panel active" id="panel-yearend" role="tabpanel">
         <section class="summary">
-          <div class="summary-label" id="ye-label">예상 환급액</div>
+          <div class="summary-label" id="ye-label">예상 차액 (참고)</div>
           <div class="summary-amount" id="ye-amount">0원</div>
           <div class="summary-sub" id="ye-sub">결정세액 0원 · 기납부 0원</div>
           <div class="summary-split">
@@ -138,11 +138,11 @@
         </div>
 
         <div class="card">
-          <h2>절세 포인트</h2>
+          <h2>참고 포인트</h2>
           <div class="tips" id="ye-tips"></div>
           <div class="reward-card" id="reward-card" hidden>
             <div class="reward-head">
-              <span>🎁 광고 한 편 보면 <b>맞춤 절세 플랜</b>을 만들어 드려요</span>
+              <span>🎁 광고 한 편 보면 <b>내 조건 맞춤 참고안</b>을 만들어 드려요</span>
               <button type="button" class="reward-btn" id="reward-btn">광고 보고 열기</button>
             </div>
             <div class="plan-list" id="plan-list" hidden></div>
@@ -152,7 +152,7 @@
         <p class="foot-note" id="ye-foot"></p>
       </div>
 
-      <!-- ───────────────── 탭 2: 실수령 연금 ───────────────── -->
+      <!-- ─────────────── 탭 2: 연금 실수령 참고 ─────────────── -->
       <div class="panel" id="panel-pension" role="tabpanel">
         <section class="summary">
           <div class="summary-label">월 세후 실수령액</div>
