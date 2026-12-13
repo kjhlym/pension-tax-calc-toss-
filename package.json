@@ -9,6 +9,7 @@
     "build": "vite build && ait build",
     "build:web": "vite build",
     "preview": "vite preview --port 4174",
+    "preview:file": "node scripts/make-preview.mjs",
     "deploy": "ait deploy",
     "test": "node scripts/check-calc.mjs",
     "logos": "python3 scripts/make-logos.py"

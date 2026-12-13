@@ -18,6 +18,7 @@ npm install
 npm run dev        # 로컬 브라우저 개발 서버 (http://localhost:5174)
 npm test           # 계산 회귀 테스트 163건 (네트워크 불필요)
 npm run build      # 웹 번들(dist/) + 앱인토스 번들(pension-tax-calc.ait)
+npm run preview:file # dist 를 한 파일로 합쳐 preview/pension-tax-calc-preview.html 생성
 npm run logos      # 로고 PNG 재생성 (python3 + Pillow)
 ```
 
@@ -26,6 +27,8 @@ npm run logos      # 로고 PNG 재생성 (python3 + Pillow)
 - `npm run build` 결과물
   - `dist/` — 웹 번들 (Vite 산출물)
   - `pension-tax-calc.ait` — 앱인토스 콘솔에 업로드하는 번들 파일
+- `preview/pension-tax-calc-preview.html` — CSS·JS 를 한 파일에 인라인한 미리보기.
+  서버 없이 PC·휴대폰 브라우저에서 바로 열 수 있습니다(광고 SDK 는 파일 환경에서 비활성).
 
 ## 2. 화면 구성
 
@@ -138,4 +141,6 @@ pension-tax-calc-toss/
 - 화면 로직 통합 점검 **23건 통과**(jsdom): 부팅, 기본값 렌더(환급 1,794,375원), 입력 반응,
   스테퍼, 탭 전환, 연금 재계산(3,141,819원), 종신형 토글, localStorage 저장
 - 모바일 폭 점검: 360px·390px 에서 제목·탭·버튼·금액의 최대 사용률 59% — 줄바꿈·잘림 없음
-- `npm run build` — Vite 번들 + `pension-tax-calc.ait` (40,953 bytes) 생성
+- 번들 그대로 실행 점검: `preview/pension-tax-calc-preview.html` 의 인라인 번들을 실행해
+  기본값 결과(환급 1,794,375원 · 연금 월 세후 1,453,617원)가 동일하게 나오는 것 확인
+- `npm run build` — Vite 번들 + `pension-tax-calc.ait` 생성

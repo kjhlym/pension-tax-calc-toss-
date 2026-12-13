@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141310" media="(prefers-color-scheme: dark)" />
+    <title>연말정산·연금 계산기</title>
+    <meta
+      name="description"
+      content="2026년 귀속 세법과 4대보험 요율로 연말정산 예상 환급액과 연금계좌 절세액, 국민연금·IRP 세후 실수령액을 계산합니다."
+    />
+    <script type="module">
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))n(e);new MutationObserver(e=>{for(let t of e)if(t.type===`childList`)for(let e of t.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&n(e)}).observe(document,{childList:!0,subtree:!0});function t(e){let t={};return e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t}function n(e){if(e.ep)return;e.ep=!0;let n=t(e);fetch(e.href,n)}})();var e={year:2026,asOf:`2026-12-14`,earnedIncomeDeduction:{cap:2e7,brackets:[{upTo:5e6,base:0,rate:.7},{upTo:15e6,base:35e5,rate:.4},{upTo:45e6,base:75e5,rate:.15},{upTo:1e8,base:12e6,rate:.05},{upTo:1/0,base:1475e4,rate:.02}]},basicRate:{brackets:[{upTo:14e6,rate:.06,progressive:0},{upTo:5e7,rate:.15,progressive:126e4},{upTo:88e6,rate:.24,progressive:576e4},{upTo:15e7,rate:.35,progressive:1544e4},{upTo:3e8,rate:.38,progressive:1994e4},{upTo:5e8,rate:.4,progressive:2594e4},{upTo:1e9,rate:.42,progressive:3594e4},{upTo:1/0,rate:.45,progressive:6594e4}]},localIncomeTaxRate:.1,personalDeduction:{perPerson:15e5,senior:1e6,seniorAge:70},standardTaxCredit:{worker:13e4,nonWorkerGeneral:7e4},laborTaxCredit:{rateLow:.55,threshold:13e5,baseHigh:715e3,rateHigh:.3,limits:[{upTo:33e6,fixed:74e4},{upTo:7e7,start:74e4,from:33e6,slope:.008,floor:66e4},{upTo:12e7,start:66e4,from:7e7,slope:.5,floor:5e5},{upTo:1/0,start:5e5,from:12e7,slope:.5,floor:2e5}]},pensionAccountCredit:{pensionSavingsCap:6e6,totalCap:9e6,rateLow:.15,rateHigh:.12,grossThreshold:55e6},cardDeduction:{thresholdRate:.25,creditRate:.15,debitRate:.3,limits:{low:[3e6,35e5,4e6],high:[25e5,275e4,3e6]},limitGrossThreshold:7e7},pensionIncomeDeduction:{cap:9e6,brackets:[{upTo:35e5,base:0,rate:1},{upTo:7e6,base:35e5,rate:.4},{upTo:14e6,base:49e5,rate:.2},{upTo:1/0,base:63e5,rate:.1}]},privatePensionTax:{minAge:55,ageRates:[{minAge:80,rate:.033},{minAge:70,rate:.044},{minAge:55,rate:.055}],lifetimeRate:.033,separatedLimit:15e6,separatedFlatRate:.165,earlyWithdrawalRate:.165},socialInsurance:{nationalPension:{total:.095,employee:.0475,incomeCapMonthly:659e4},health:{total:.0719,employee:.03595},longTermCare:{total:.009448,ratioToHealth:.009448/.0719},employment:{total:.018,employee:.009}},healthInsurance:{rate:.0719,ltcRate:.009448,dependentIncomeLimit:2e7,dependentPropertyLimit:54e7,dependentPropertyUpperLimit:9e8,dependentIncomeWithProperty:1e7,propertyPointValue:211.5,publicPensionReflectRate:.5,privatePensionCharged:!1},sources:[{name:`소득세법 §47·§47의2·§55·§59·§59의3·§59의4·§129`,url:`https://www.law.go.kr`},{name:`국세청 근로소득·연금소득 안내`,url:`https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7889`},{name:`조세특례제한법 §126의2 (2026년 개정)`,url:`https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032251007`},{name:`국민연금공단 4대보험료율 (2026.1월 기준)`,url:`https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=MN24001131`},{name:`건강보험공단 2026년도 보험료율`,url:`https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do`},{name:`건강보험 피부양자 소득·재산요건`,url:`https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do`}]},t=e=>Math.floor(e),n=e=>Number.isFinite(e)&&e>0?e:0;function r(e,t){let r=n(Number(e)),i=0;for(let e of t.brackets){if(r<=e.upTo){let n=e.base+Math.round((r-i)*e.rate);return t.cap==null?n:Math.min(n,t.cap)}i=e.upTo}let a=t.brackets[t.brackets.length-1],o=a.base+Math.round((r-i)*a.rate);return t.cap==null?o:Math.min(o,t.cap)}function i(t){let r=n(Number(t));if(r===0)return 0;for(let t of e.basicRate.brackets)if(r<=t.upTo)return Math.max(0,Math.round(r*t.rate)-t.progressive);let i=e.basicRate.brackets[e.basicRate.brackets.length-1];return Math.max(0,Math.round(r*i.rate)-i.progressive)}function a(t){let r=n(Number(t));for(let t of e.basicRate.brackets)if(r<=t.upTo)return t.rate;return .45}function o(t){return r(t,e.earnedIncomeDeduction)}function s({dependents:t=0,taxpayerAge:n=null}={}){let r=e.personalDeduction,i=(1+Math.max(0,Math.floor(t)))*r.perPerson;return n!=null&&n>=r.seniorAge&&(i+=r.senior),i}function c(t){let r=e.socialInsurance.nationalPension,i=Math.min(n(t),r.incomeCapMonthly*12);return Math.round(i*r.employee)}function l(t){let r=e.socialInsurance,i=n(t),a=Math.round(i*r.health.employee),o=Math.round(a*r.longTermCare.ratioToHealth),s=Math.round(i*r.employment.employee);return{health:a,longTermCare:o,employment:s,total:a+o+s}}function u({gross:t=0,children:r=0}={}){let i=e.cardDeduction,a=n(t)<=i.limitGrossThreshold?`low`:`high`,o=Math.min(2,Math.max(0,Math.floor(r)));return i.limits[a][o]}function d({gross:r=0,credit:i=0,debit:a=0,children:o=0}={}){let s=e.cardDeduction,c=u({gross:r,children:o}),l=n(r)*s.thresholdRate,d=n(i),f=n(a),p=d+f;if(p<=l)return{threshold:l,limit:c,total:p,eligibleCredit:0,eligibleDebit:0,raw:0,amount:0,remainToThreshold:Math.max(0,l-p),room:c};let m=Math.min(d,l),h=l-m,g=d-m,_=Math.max(0,f-h),v=Math.round(g*s.creditRate)+Math.round(_*s.debitRate),y=t(Math.min(v,c));return{threshold:l,limit:c,total:p,eligibleCredit:g,eligibleDebit:_,raw:t(v),amount:y,remainToThreshold:0,room:Math.max(0,c-y)}}function f(r,i){let a=e.laborTaxCredit,o=n(r),s=n(i),c=o<=a.threshold?Math.round(o*a.rateLow):a.baseHigh+Math.round((o-a.threshold)*a.rateHigh),l=a.limits[a.limits.length-1].floor;for(let e of a.limits)if(s<=e.upTo){l=e.fixed==null?Math.max(e.floor,e.start-(s-e.from)*e.slope):e.fixed;break}return Math.max(0,Math.min(t(c),l))}function p({gross:r=0,pensionSavings:i=0,irp:a=0}={}){let o=e.pensionAccountCredit,s=Math.min(n(i),o.pensionSavingsCap),c=Math.min(s+n(a),o.totalCap),l=n(r)<=o.grossThreshold?o.rateLow:o.rateHigh,u=Math.round(c*l);return{subject:c,rate:l,credit:u,withLocal:t(u*(1+e.localIncomeTaxRate)),remainingRoom:Math.max(0,o.totalCap-c),caps:{pensionSavings:o.pensionSavingsCap,total:o.totalCap}}}function m({gross:t=0,dependents:r=0,children:i=0,pensionSavings:a=0,irp:u=0,creditCard:f=0,debitCard:m=0,prepaid:_=null}={}){let v=n(t),y=o(v),b=v-y,x=s({dependents:r}),S=c(v),C=l(v),w=d({gross:v,credit:f,debit:m,children:i}),T=p({gross:v,pensionSavings:a,irp:u}),E=Math.max(0,b-x-S-w.amount),D=h({taxable:Math.max(0,E-C.total),gross:v,pensionCredit:T.credit,standardCredit:0}),O=h({taxable:E,gross:v,pensionCredit:T.credit,standardCredit:e.standardTaxCredit.worker}),k=D.final<=O.final?D:O,A=k===D,j=_==null?g({gross:v,dependents:r}):n(_),M=j-k.total,N=Math.max(0,k.calculated-k.laborCredit-k.standardCredit-k.pensionApplied),ee=T.rate*(1+e.localIncomeTaxRate),P=Math.round(T.remainingRoom*ee),te=Math.round(Math.min(T.remainingRoom*T.rate,N)*(1+e.localIncomeTaxRate));return{gross:v,earned:y,earnedIncome:b,personal:x,pensionDeduction:S,specialDeduction:C,card:w,pensionCredit:T,option:A?`special`:`standard`,taxable:k.taxable,calculated:k.calculated,laborCredit:k.laborCredit,standardCredit:k.standardCredit,pensionCreditApplied:k.pensionApplied,pensionCreditLeftOnTable:Math.max(0,T.credit-k.pensionApplied),finalTax:k.final,localTax:k.local,totalTax:k.total,prepaid:j,prepaidEstimated:_==null,refund:M,savings:{pensionRoom:T.remainingRoom,pensionRoomValue:P,pensionRoomUsableValue:te,remainingCreditRoom:N,cardRoom:w.room,cardRemainToThreshold:w.remainToThreshold,cardLimit:w.limit},caps:{pensionSavings:T.caps.pensionSavings,pensionTotal:T.caps.total}}}function h({taxable:t,gross:n,pensionCredit:r,standardCredit:a}){let o=i(t),s=f(o,n),c=Math.max(0,o-s-a),l=Math.min(r,c),u=Math.max(0,c-l),d=Math.round(u*e.localIncomeTaxRate);return{taxable:t,calculated:o,laborCredit:s,standardCredit:a,pensionApplied:l,final:u,local:d,total:u+d}}function g({gross:t=0,dependents:r=0}={}){let i=n(t),a=i-o(i),u=Math.max(0,a-s({dependents:r})-c(i)),d=l(i),f=h({taxable:Math.max(0,u-d.total),gross:i,pensionCredit:0,standardCredit:0}),p=h({taxable:u,gross:i,pensionCredit:0,standardCredit:e.standardTaxCredit.worker});return f.final<=p.final?f.total:p.total}function _(t){return r(t,e.pensionIncomeDeduction)}function v({age:t=65,lifetime:n=!1}={}){let r=e.privatePensionTax;if(n)return r.lifetimeRate;for(let e of r.ageRates)if(t>=e.minAge)return e.rate;return r.earlyWithdrawalRate}function y({total:t=0,dependents:r=0,age:a=null}={}){let o=n(t),c=_(o),l=Math.max(0,o-c),u=s({dependents:r,taxpayerAge:a}),d=Math.max(0,l-u),f=i(d),p=Math.min(e.standardTaxCredit.nonWorkerGeneral,f),m=Math.max(0,f-p),h=Math.round(m*e.localIncomeTaxRate);return{annual:o,deduction:c,pensionIncome:l,personal:u,taxable:d,calculated:f,standardCredit:p,final:m,local:h,total:m+h}}function b({age:t=65,publicMonthly:r=0,privateMonthly:i=0,dependents:a=0,lifetime:o=!1}={}){let s=e.privatePensionTax,c=n(r)*12,l=n(i)*12,u=c+l,d=y({total:c,dependents:a,age:t}),f=v({age:t,lifetime:o}),p=t<s.minAge?s.earlyWithdrawalRate:l>s.separatedLimit?s.separatedFlatRate:f,m=Math.round(l*p),h=t>=s.minAge&&l>s.separatedLimit?y({total:u,dependents:a,age:t}):null,g=d.total+m,_=h?h.total:null,b=_!=null&&_<g,x=b?_:g,S=b?Math.max(0,_-d.total):m,C=e.healthInsurance,w=u<=C.dependentIncomeLimit,T=c*C.publicPensionReflectRate,E=w?0:T/12*C.rate,D=E*(C.ltcRate/C.rate),O=E+D,k=x/12,A=n(r)+n(i)-k-O,j=s.ageRates.slice().sort((e,t)=>e.minAge-t.minAge).find(e=>e.minAge>t);return{age:t,lifetime:o,publicAnnual:c,privateAnnual:l,totalAnnual:u,publicTax:d,privateTax:S,privateRate:p,rateSource:o?`lifetime`:t<s.minAge?`early`:l>s.separatedLimit?`over-limit`:`age`,separatedTotal:g,combinedTotal:_,combinedBreakdown:h,useCombined:b,taxTotal:x,monthlyTax:k,dependentPossible:w,monthlyHealth:E,monthlyLongTermCare:D,monthlyHealthTotal:O,monthlyNet:A,annualNet:A*12,thresholds:{privateSeparatedLimit:s.separatedLimit,privateSeparatedMargin:Math.max(0,s.separatedLimit-l),dependentIncomeLimit:C.dependentIncomeLimit,dependentMargin:Math.max(0,C.dependentIncomeLimit-u),nextBand:j?{age:j.minAge,rate:j.rate}:null}}}var x=new Map,S=null;function C(){if(S!==null)return S;try{let e=`__pt_probe__`;window.localStorage.setItem(e,`1`),window.localStorage.removeItem(e),S=!0}catch{S=!1}return S}var w={get(e,t){if(!C())return x.has(e)?x.get(e):t;try{let n=window.localStorage.getItem(e);return n===null?t:n}catch{return t}},set(e,t){let n=String(t);if(x.set(e,n),C())try{window.localStorage.setItem(e,n)}catch{}}},T=`modulepreload`,E=function(e,t){return new URL(e,t).href},D={},O={},k=function(e){return e.pathname.endsWith(`.css`)},A=function(e,t,n){if(t in e)return e[t];let r=n();if(!r){e[t]=void 0;return}let i=r.then(()=>{e[t]=void 0},n=>{throw delete e[t],n});return e[t]=i,i},j=function(e,t,n){let r=Promise.resolve();if(t&&t.length>0){let e,i=document.querySelector(`meta[property=csp-nonce]`),a=i?.nonce||i?.getAttribute(`nonce`);function o(e){return Promise.all(e.map(e=>Promise.resolve(e).then(e=>({status:`fulfilled`,value:e}),e=>({status:`rejected`,reason:e}))))}function s(e){return import.meta.resolve?new URL(import.meta.resolve(e)):new URL(e,import.meta.url)}r=o(t.map(t=>{t=E(t,n);let r=s(t),i=k(r);return A(D,r.href,()=>{if(e===void 0){e={all:new Set,styles:new Set};let t=document.getElementsByTagName(`link`);for(let n=t.length-1;n>=0;n--){let r=t[n];e.all.add(r.href),r.rel===`stylesheet`&&e.styles.add(r.href)}}let t=i?e.styles:e.all,n=i?O[r.href]:void 0;if(!n&&t.has(r.href))return;let o=document.createElement(`link`);if(o.rel=i?`stylesheet`:T,i||(o.as=`script`),o.crossOrigin=``,o.href=r.href,a&&o.setAttribute(`nonce`,a),n&&delete O[r.href],n?.isConnected?n.replaceWith(o):document.head.appendChild(o),i)return new Promise((e,t)=>{let n=i=>{o.removeEventListener(`load`,n),o.removeEventListener(`error`,n),i.type===`error`?(O[r.href]=o,t(Error(`Unable to preload CSS for ${r}`))):e(i)};o.addEventListener(`load`,n),o.addEventListener(`error`,n)})})}).filter(e=>e!==void 0))}function i(e){let t=new Event(`vite:preloadError`,{cancelable:!0});if(t.payload=e,window.dispatchEvent(t),!t.defaultPrevented)throw e}return r.then(t=>{for(let e of t||[])e.status===`rejected`&&i(e.reason);return e().catch(i)})},M={BASE_URL:`./`,DEV:!1,MODE:`production`,PROD:!0,SSR:!1},N={interstitial:M.VITE_AIT_INTERSTITIAL_AD_GROUP_ID||`ait-ad-test-interstitial-id`,rewarded:M.VITE_AIT_REWARDED_AD_GROUP_ID||`ait-ad-test-rewarded-id`},ee=18e4,P=null;function te(){return P||(P=j(()=>import(`./dist-ZNN2z5Ml.js`).then(e=>e),[],import.meta.url).catch(()=>null)),P}function ne(e){if(!e)return null;let t=e.Ads?.loadFullScreenAd||e.loadFullScreenAd,n=e.Ads?.showFullScreenAd||e.showFullScreenAd;return t&&n?{load:t,show:n}:null}function re({interstitialId:e=N.interstitial,rewardedId:t=N.rewarded}={}){let n={ready:!1,supported:{interstitial:!1,rewarded:!1},loaded:{interstitial:!1,rewarded:!1},lastShown:{interstitial:0,rewarded:0}},r=n=>n===`rewarded`?t:e;async function i(){let e=ne(await te());if(!e)return!1;n.api=e,n.ready=!0;try{let t=!e.show.isSupported||e.show.isSupported();n.supported.interstitial=t,n.supported.rewarded=t}catch{n.supported.interstitial=!1,n.supported.rewarded=!1}return n.supported.interstitial||n.supported.rewarded}function a(e=`interstitial`){if(n.ready&&n.supported[e]&&!n.loaded[e])try{n.api.load({options:{adGroupId:r(e)},onEvent:t=>{t?.type===`loaded`&&(n.loaded[e]=!0)},onError:()=>{n.loaded[e]=!1}})}catch{n.loaded[e]=!1}}function o(e=`interstitial`){return new Promise(t=>{if(!n.ready||!n.supported[e]){t({shown:!1,rewarded:!1,reason:`unsupported`});return}if(!n.loaded[e]){t({shown:!1,rewarded:!1,reason:`not-loaded`}),a(e);return}let i=!1,o=r=>{i||(i=!0,n.loaded[e]=!1,setTimeout(()=>a(e),1e3),t(r))};try{n.api.show({options:{adGroupId:r(e)},onEvent:t=>{switch(t?.type){case`show`:n.lastShown[e]=Date.now();break;case`userEarnedReward`:o({shown:!0,rewarded:!0,reward:t.data});break;case`dismissed`:o({shown:!0,rewarded:!1});break;case`failedToShow`:o({shown:!1,rewarded:!1,reason:`failed-to-show`})}},onError:()=>o({shown:!1,rewarded:!1,reason:`error`})})}catch{o({shown:!1,rewarded:!1,reason:`exception`})}})}async function s(e=ee){return Date.now()-n.lastShown.interstitial<e?!1:(await o(`interstitial`)).shown}async function c(){return(await o(`rewarded`)).rewarded===!0}return{init:i,preload:a,show:o,showInterstitialIfDue:s,showRewarded:c,state:n}}var F=e=>document.getElementById(e),I=e=>`${Math.round(Number(e)||0).toLocaleString(`ko-KR`)}원`,L=e=>`-${I(e)}`,R=e=>`${(e*100).toFixed(1).replace(/\.0$/,``)}%`,z=e=>{let t=Number(e)||0;return Math.abs(t)>=1e8?`${(t/1e8).toFixed(2).replace(/0$/,``).replace(/\.$/,``)}억 원`:`${Math.round(t/1e4).toLocaleString(`ko-KR`)}만 원`},B=(e,t=0)=>{let n=Number(String(e).replace(/[^0-9.-]/g,``));return Number.isFinite(n)?n:t},ie=()=>{let e=new Date;return`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,`0`)}-${String(e.getDate()).padStart(2,`0`)}`},V={tab:`pt_tab`,gross:`pt_gross`,dependents:`pt_dep`,children:`pt_children`,pension:`pt_pension`,irp:`pt_irp`,credit:`pt_credit`,debit:`pt_debit`,prepaid:`pt_prepaid`,age:`pt_age`,public:`pt_public`,private:`pt_private`,pnDependents:`pt_pn_dep`,lifetime:`pt_lifetime`,plan:`pt_plan_date`},H={tab:`yearend`,gross:5e7,dependents:1,children:0,pensionSavings:6e6,irp:3e6,creditCard:15e6,debitCard:5e6,prepaid:null,age:65,publicMonthly:1e6,privateMonthly:5e5,pnDependents:0,lifetime:!1},U=(e,t)=>{let n=w.get(e,null);if(n===null||n===``)return t;let r=Number(n);return Number.isFinite(r)?r:t},W={tab:w.get(V.tab,H.tab),gross:U(V.gross,H.gross),dependents:U(V.dependents,H.dependents),children:U(V.children,H.children),pensionSavings:U(V.pension,H.pensionSavings),irp:U(V.irp,H.irp),creditCard:U(V.credit,H.creditCard),debitCard:U(V.debit,H.debitCard),prepaid:w.get(V.prepaid,``)===``?null:U(V.prepaid,null),age:U(V.age,H.age),publicMonthly:U(V.public,H.publicMonthly),privateMonthly:U(V.private,H.privateMonthly),pnDependents:U(V.pnDependents,H.pnDependents),lifetime:w.get(V.lifetime,`false`)===`true`},G=(e,t)=>w.set(V[e],t??``),ae=[[`ye-gross`,`gross`],[`ye-pension`,`pensionSavings`],[`ye-irp`,`irp`],[`ye-credit`,`creditCard`],[`ye-debit`,`debitCard`],[`pn-public`,`publicMonthly`],[`pn-private`,`privateMonthly`]],oe=[[`ye-dependents`,`dependents`,10],[`ye-children`,`children`,6],[`pn-dependents`,`pnDependents`,10]];function K(){F(`ye-gross`).value=W.gross,F(`ye-dependents`).value=W.dependents,F(`ye-children`).value=W.children,F(`ye-pension`).value=W.pensionSavings,F(`ye-irp`).value=W.irp,F(`ye-credit`).value=W.creditCard,F(`ye-debit`).value=W.debitCard,F(`ye-prepaid`).value=W.prepaid==null?``:W.prepaid,F(`pn-age`).value=W.age,F(`pn-public`).value=W.publicMonthly,F(`pn-private`).value=W.privateMonthly,F(`pn-dependents`).value=W.pnDependents}function se(){for(let[e,t]of ae){let n=F(e);n.addEventListener(`input`,()=>{W[t]=Math.max(0,B(n.value,0)),G(t,W[t]),$()}),n.addEventListener(`blur`,()=>{n.value=W[t]})}for(let[e,t,n]of oe){let r=F(e);r.addEventListener(`input`,()=>{W[t]=Math.min(n,Math.max(0,Math.round(B(r.value,0)))),G(t,W[t]),$()}),r.addEventListener(`blur`,()=>{r.value=W[t]})}document.querySelectorAll(`[data-step]`).forEach(e=>{e.addEventListener(`click`,()=>{let t=e.dataset.step,n=Number(e.dataset.delta);W[t]=Math.min(t===`children`?6:10,Math.max(0,W[t]+n)),G(t,W[t]),K(),$()})}),F(`ye-prepaid`).addEventListener(`input`,e=>{let t=e.target.value.trim();W.prepaid=t===``?null:Math.max(0,B(t,0)),G(`prepaid`,W.prepaid),$()}),F(`ye-prepaid-reset`).addEventListener(`click`,()=>{W.prepaid=null,G(`prepaid`,null),F(`ye-prepaid`).value=``,$()}),F(`pn-age`).addEventListener(`input`,e=>{W.age=Math.min(95,Math.max(50,Math.round(B(e.target.value,65)))),G(`age`,W.age),$()}),document.querySelectorAll(`#seg-lifetime button`).forEach(e=>{e.addEventListener(`click`,()=>{W.lifetime=e.dataset.lifetime===`true`,G(`lifetime`,W.lifetime),ce(),$()})}),document.querySelectorAll(`.tab-btn`).forEach(e=>{e.addEventListener(`click`,()=>{le(e.dataset.tab),X.showInterstitialIfDue().catch(()=>{})})})}function ce(){document.querySelectorAll(`#seg-lifetime button`).forEach(e=>{e.classList.toggle(`active`,e.dataset.lifetime===`true`===W.lifetime)})}function le(e){W.tab=e,G(`tab`,e),document.querySelectorAll(`.tab-btn`).forEach(t=>{let n=t.dataset.tab===e;t.classList.toggle(`active`,n),t.setAttribute(`aria-selected`,String(n))}),document.querySelectorAll(`.panel`).forEach(t=>{t.classList.toggle(`active`,t.id===`panel-${e}`)})}function q(e,t,n=``){return`<div class="row ${n}"><span class="k">${e}</span><span class="v">${t}</span></div>`}var J=e=>`<div class="row-group">${e}</div>`,Y=(e,t)=>`<div class="tip ${e}">${t}</div>`;function ue(){let t=m({gross:W.gross,dependents:W.dependents,children:W.children,pensionSavings:W.pensionSavings,irp:W.irp,creditCard:W.creditCard,debitCard:W.debitCard,prepaid:W.prepaid}),n=t.refund>=0,r=F(`ye-amount`);r.textContent=I(Math.abs(t.refund)),r.classList.toggle(`is-refund`,n),r.classList.toggle(`is-due`,!n),F(`ye-label`).textContent=n?`예상 환급액`:`예상 추가납부액`,F(`ye-sub`).textContent=`결정세액 ${I(t.totalTax)} (국세 ${I(t.finalTax)} + 지방세) · 기납부 ${I(t.prepaid)}${t.prepaidEstimated?`(추정)`:``}`,F(`ye-final`).textContent=I(t.finalTax),F(`ye-local`).textContent=I(t.localTax),F(`hint-gross`).textContent=`${z(t.gross)} · 근로소득공제 ${z(t.earned)}`,F(`hint-pension`).textContent=`${z(W.pensionSavings)} (공제 인정 ${z(Math.min(W.pensionSavings,t.caps.pensionSavings))})`,F(`hint-irp`).textContent=`${z(W.irp)}`,F(`hint-credit`).textContent=`${z(W.creditCard)}`,F(`hint-debit`).textContent=`${z(W.debitCard)}`,F(`hint-prepaid`).textContent=t.prepaidEstimated?`자동 추정 ${I(t.prepaid)} — 원천징수영수증 값으로 고칠 수 있어요`:`직접 입력 ${I(t.prepaid)}`,F(`pension-rate-badge`).textContent=`${R(t.pensionCredit.rate*(1+e.localIncomeTaxRate))} 공제`;let i=t.savings.pensionRoom;F(`pension-room-line`).innerHTML=i>0?`공제 대상 <b>${I(t.pensionCredit.subject)}</b> · 남은 한도 <b>${I(i)}</b> (연금저축 600만 · 합산 900만 원)`:`공제 대상 <b>${I(t.pensionCredit.subject)}</b> · 올해 한도를 모두 채웠어요`,F(`card-limit-badge`).textContent=`한도 ${z(t.card.limit)}`,F(`card-threshold-line`).innerHTML=t.card.remainToThreshold>0?`공제 시작까지 <b>${I(t.card.remainToThreshold)}</b> 남았어요 (총급여 25% = ${I(t.card.threshold)})`:`공제액 <b>${I(t.card.amount)}</b> · 한도 여유 ${I(t.savings.cardRoom)}`;let o=[];o.push(J(`소득`)),o.push(q(`총급여`,I(t.gross))),o.push(q(`근로소득공제`,L(t.earned),`minus`)),o.push(q(`근로소득금액`,I(t.earnedIncome))),o.push(J(`소득공제`)),o.push(q(`인적공제 (${1+W.dependents}명 × 150만)`,L(t.personal),`minus`)),o.push(q(`국민연금 보험료 (4.75%)`,L(t.pensionDeduction),`minus`)),t.option===`special`&&o.push(q(`건강·장기요양·고용보험료`,L(t.specialDeduction.total),`minus`)),o.push(q(`신용카드 등 사용액`,L(t.card.amount),`minus`)),o.push(q(`과세표준`,I(t.taxable),`total`)),o.push(J(`세액`)),o.push(q(`산출세액 (한계세율 ${R(a(t.taxable))})`,I(t.calculated))),o.push(q(`근로소득세액공제`,L(t.laborCredit),`minus`)),o.push(q(`연금계좌 세액공제`,L(t.pensionCreditApplied),`minus`)),t.standardCredit>0&&o.push(q(`표준세액공제`,L(t.standardCredit),`minus`)),o.push(q(`결정세액 (국세)`,I(t.finalTax),`total`)),o.push(q(`지방소득세 (10%)`,I(t.localTax))),o.push(q(`기납부세액`,I(t.prepaid))),o.push(q(n?`예상 환급액`:`예상 추가납부액`,I(Math.abs(t.refund)),`total ${n?`emphasis`:`emphasis-due`}`)),F(`ye-rows`).innerHTML=o.join(``);let s=[];if(i>0){let e=`연금계좌에 <b>${I(i)}</b>을 더 넣으면 세금이 <b>${I(t.savings.pensionRoomValue)}</b> 줄어요(지방소득세 포함 ${R(t.pensionCredit.rate*1.1)}). 12월 31일까지 넣으면 올해 공제됩니다.`;t.savings.pensionRoomUsableValue<t.savings.pensionRoomValue?(e+=` 다만 지금은 낼 세금이 <b>${I(t.savings.remainingCreditRoom)}</b> 남아 실제 절세는 <b>${I(t.savings.pensionRoomUsableValue)}</b>까지예요.`,s.push(Y(`warn`,e))):s.push(Y(`good`,e))}else s.push(Y(`info`,`올해 연금계좌 <b>900만 원</b>을 모두 채웠어요. 12월 31일을 넘긴 납입분은 내년 공제로 넘어갑니다.`));return t.card.remainToThreshold>0?s.push(Y(`warn`,`카드로 <b>${I(t.card.remainToThreshold)}</b>을 더 써야 소득공제가 시작돼요. 총급여의 25%(${I(t.card.threshold)})를 넘는 금액부터 공제됩니다.`)):t.savings.cardRoom>0?s.push(Y(`good`,`카드 공제 한도가 <b>${I(t.savings.cardRoom)}</b> 남았어요. 체크카드·현금영수증은 30%로 신용카드(15%)의 두 배씩 쌓입니다.`)):s.push(Y(`info`,`카드 공제 한도를 모두 채웠어요. 더 써도 올해 소득공제는 늘지 않습니다.`)),t.pensionCreditLeftOnTable>0&&s.push(Y(`bad`,`연금계좌 세액공제 <b>${I(t.pensionCreditLeftOnTable)}</b>은 낼 세금이 모자라 적용되지 못했어요.`)),s.push(Y(`info`,`2026년 요율: 국민연금 <b>9.5%</b>(근로자 4.75%) · 건강보험 <b>7.19%</b>(3.595%) · 장기요양 0.9448% · 고용보험 1.8%(0.9%)`)),F(`ye-tips`).innerHTML=s.join(``),Q(t),t}var X=re(),Z=w.get(V.plan,``)===ie(),de=null;function Q(e){e&&(de=e);let t=F(`plan-list`),n=e||de;if(!Z||!n){t.hidden=!0;return}let r=[],{savings:i,pensionCredit:o}=n;if(i.pensionRoom>0?r.push({t:`연금계좌 ${I(i.pensionRoom)} 채우기`,d:`세액공제 여력 ${I(Math.min(i.pensionRoom*o.rate,i.remainingCreditRoom))} · 지방소득세까지 약 ${I(i.pensionRoomUsableValue)} 절세 · 12/31 마감`}):r.push({t:`연금계좌 한도 소진`,d:`900만 원을 채웠습니다. 내년 1월 납입은 2027년 공제로 잡힙니다.`}),W.creditCard>=1e6){let e=d({gross:W.gross,credit:W.creditCard-1e6,debit:W.debitCard+1e6,children:W.children}).amount-n.card.amount;r.push({t:`신용카드 100만 원을 체크카드로 옮기면`,d:e>0?`소득공제 +${I(e)} → 세금 약 ${I(e*a(n.taxable)*1.1)} 감소`:`이미 한도에 걸려 추가 효과가 없습니다.`})}W.pensionSavings>o.caps.pensionSavings&&r.push({t:`연금저축 600만 원 초과분은 IRP로`,d:`연금저축만으로는 600만 원까지만 공제됩니다. IRP에 넣으면 합산 900만 원까지 인정됩니다.`}),r.push({t:`예상 결과`,d:`결정세액 ${I(n.totalTax)} · ${n.refund>=0?`환급`:`추가납부`} ${I(Math.abs(n.refund))} · 추가 절세 여지 ${I(i.pensionRoomUsableValue)}`}),t.innerHTML=r.map(e=>`<div class="plan-item"><div class="t">${e.t}</div><div class="d">${e.d}</div></div>`).join(``),t.hidden=!1}async function fe(){let e=F(`reward-card`),t=F(`reward-btn`);await X.init()?(e.hidden=!1,Z&&(t.textContent=`오늘 다시 보기`,Q()),X.preload(`interstitial`),X.preload(`rewarded`),t.addEventListener(`click`,async()=>{t.disabled=!0,t.textContent=`광고 여는 중…`,await X.showRewarded()?(Z=!0,w.set(V.plan,ie()),Q(),t.textContent=`오늘 다시 보기`):(t.textContent=`광고를 볼 수 없어요`,setTimeout(()=>{t.textContent=Z?`오늘 다시 보기`:`광고 보고 열기`},1800)),t.disabled=!1})):Z?(e.hidden=!1,t.hidden=!0,Q()):e.hidden=!0}function pe(){let t=b({age:W.age,publicMonthly:W.publicMonthly,privateMonthly:W.privateMonthly,dependents:W.pnDependents,lifetime:W.lifetime});F(`pn-age-out`).textContent=`${W.age}세`,F(`hint-age`).textContent=W.age<e.privatePensionTax.minAge?`55세 미만 인출은 연금소득세가 아닌 기타소득세 16.5%가 적용됩니다`:`55세 이상·가입 5년 이상·연금수령한도 내 인출을 가정합니다`,F(`hint-public`).textContent=`${z(W.publicMonthly)} × 12 = ${z(t.publicAnnual)}`,F(`hint-private`).textContent=`${z(W.privateMonthly)} × 12 = ${z(t.privateAnnual)}`,F(`pn-amount`).textContent=I(t.monthlyNet),F(`pn-amount`).classList.toggle(`is-refund`,t.monthlyNet>0),F(`pn-amount`).classList.remove(`is-due`),F(`pn-sub`).textContent=`세전 ${I(W.publicMonthly+W.privateMonthly)} · 세금 ${I(t.monthlyTax)} · 건보료 ${I(t.monthlyHealthTotal)}`,F(`pn-tax`).textContent=I(t.monthlyTax),F(`pn-health`).textContent=I(t.monthlyHealthTotal);let n=[];n.push(J(`공적연금 (국민연금)`)),n.push(q(`연 수령액`,I(t.publicAnnual))),n.push(q(`연금소득공제`,L(t.publicTax.deduction),`minus`)),n.push(q(`연금소득금액`,I(t.publicTax.pensionIncome))),n.push(q(`인적공제 (${1+W.pnDependents}명${W.age>=70?` + 경로우대`:``})`,L(t.publicTax.personal),`minus`)),n.push(q(`과세표준`,I(t.publicTax.taxable))),n.push(q(`산출세액 (${R(a(t.publicTax.taxable))})`,I(t.publicTax.calculated))),n.push(q(`표준세액공제`,L(t.publicTax.standardCredit),`minus`)),n.push(q(`공적연금 세금 (지방세 포함)`,I(t.publicTax.total),`total`)),n.push(J(`사적연금 (연금저축·IRP)`)),n.push(q(`연 수령액`,I(t.privateAnnual)));let r=t.rateSource===`lifetime`?`종신형 3.3%`:t.rateSource===`early`?`55세 미만 16.5%`:t.rateSource===`over-limit`?`1,500만 초과 16.5%`:`나이 세율 ${R(t.privateRate)}`;n.push(q(`적용 세율`,r)),n.push(q(`사적연금 세금`,I(t.privateTax),`total`)),t.combinedTotal!=null&&(n.push(J(`1,500만 원 초과: 유리한 과세 선택`)),n.push(q(`16.5% 분리과세 (공적연금 포함)`,I(t.separatedTotal))),n.push(q(`종합과세 (공적연금 포함)`,I(t.combinedTotal))),n.push(q(`선택`,t.useCombined?`종합과세`:`16.5% 분리과세`,`total ${t.useCombined?`emphasis`:`emphasis-due`}`))),n.push(J(`건강보험`)),n.push(q(`피부양자 소득요건 (연 2,000만)`,t.dependentPossible?`충족`:`초과`)),t.dependentPossible||(n.push(q(`월 건강보험료 (공적연금 50%)`,I(t.monthlyHealth))),n.push(q(`월 장기요양보험료`,I(t.monthlyLongTermCare)))),n.push(q(`월 건보료 합계`,I(t.monthlyHealthTotal))),n.push(J(`월 기준`)),n.push(q(`세전 수령액`,I(W.publicMonthly+W.privateMonthly))),n.push(q(`월 세금`,L(t.monthlyTax),`minus`)),n.push(q(`월 건보료`,L(t.monthlyHealthTotal),`minus`)),n.push(q(`월 세후 실수령액`,I(t.monthlyNet),`total emphasis`)),n.push(q(`연 세후`,I(t.annualNet))),F(`pn-rows`).innerHTML=n.join(``);let i=[];if(W.age<e.privatePensionTax.minAge&&i.push(Y(`bad`,`55세 미만 인출은 연금소득세(3.3~5.5%)가 아니라 <b>기타소득세 16.5%</b>가 적용됩니다. 55세 이후·가입 5년 이상·연금수령한도 내 인출만 저율과세됩니다.`)),t.privateAnnual>0){if(t.privateAnnual<=t.thresholds.privateSeparatedLimit){let e=t.thresholds.privateSeparatedMargin,n=`사적연금 연 ${I(t.privateAnnual)}은 1,500만 원 이하라 <b>${R(t.privateRate)}</b> 분리과세로 끝납니다.`;e<3e6?(n+=` <b>${I(e)}</b>만 더 받아도 1,500만 원을 넘어 16.5% 또는 종합과세로 바뀝니다.`,i.push(Y(`warn`,n))):(n+=` 1,500만 원까지 여유 ${I(e)}.`,i.push(Y(`good`,n)))}else{let e=Math.abs(t.separatedTotal-t.combinedTotal);i.push(Y(t.useCombined?`good`:`warn`,`사적연금이 연 1,500만 원을 넘어 전액이 16.5% 또는 종합과세 대상입니다. 계산 결과 <b>${t.useCombined?`종합과세`:`16.5% 분리과세`}</b>가 ${I(e)} 유리합니다. 5월 종합소득세 신고에서 선택할 수 있어요.`))}}if(t.dependentPossible){let e=`연 소득 합계 ${I(t.totalAnnual)}으로 피부양자 소득요건(2,000만 원) 이내입니다. 재산세 과세표준 5.4억 원 이하 등 재산요건도 충족해야 건보료가 0원입니다.`;t.thresholds.dependentMargin<2e6?(e+=` <b>${I(t.thresholds.dependentMargin)}</b>만 늘어도 지역가입자로 바뀝니다.`,i.push(Y(`warn`,e))):i.push(Y(`good`,e))}else{let e=t.publicAnnual>0?`공적연금의 50%만 반영해 월 건보료 ${I(t.monthlyHealthTotal)}로 계산했고, 재산분 보험료는 빠져 있습니다.`:`사적연금은 건보료 부과 대상이 아니라 소득분 보험료가 0원입니다. 재산분 보험료는 별도로 부과됩니다.`;i.push(Y(`warn`,`연 소득 합계 ${I(t.totalAnnual)}으로 2,000만 원을 넘어 <b>지역가입자</b>로 전환됩니다. ${e}`))}if(t.thresholds.nextBand){let e=t.thresholds.nextBand,n=t.privateAnnual>0&&t.privateAnnual<=t.thresholds.privateSeparatedLimit?Math.round(t.privateAnnual*(t.privateRate-e.rate)):null;i.push(Y(`info`,`${e.age}세가 되면 사적연금 세율이 <b>${R(e.rate)}</b>로 낮아집니다${n?` (연 약 ${I(n)} 절세)`:``}.`))}return W.lifetime&&i.push(Y(`info`,`종신형 계약은 2026년 1월 1일 이후 수령분부터 4.4% → <b>3.3%</b>로 낮아졌습니다(중도해지 불가 계약).`)),F(`pn-alerts`).innerHTML=i.join(``),t}function me(){let t=e.asOf.replace(/-/g,`.`);F(`sub-line`).textContent=`${e.year}년 귀속 세법 · 4대보험 요율 기준 (${t} 확인)`,F(`head-badge`).textContent=`${e.year}`,F(`ye-foot`).innerHTML=`* ${e.year}년 귀속 기준. 근로소득공제·기본세율·근로소득세액공제·연금계좌 세액공제(900만 원)·신용카드 공제(자녀 수별 한도)는 국세청·법령 원문에서 확인했습니다. 4대보험은 국민연금 9.5%(근로자 4.75%), 건강보험 7.19%(3.595%), 장기요양 0.9448%, 고용보험 0.9%를 적용했습니다. 의료비·교육비·기부금·월세·자녀세액공제, 주택자금공제, 부양가족 요건 심사는 반영하지 않은 참고용 계산입니다.`,F(`pn-foot`).innerHTML=`* 공적연금은 연금소득공제(한도 900만 원) → 인적공제 → 기본세율(6~45%) → 표준세액공제 7만 원으로 계산하고 지방소득세 10%를 더했습니다. 사적연금은 55~69세 5.5% / 70~79세 4.4% / 80세 이상·종신형 3.3%로 분리과세하고, 연 1,500만 원을 넘으면 16.5% 분리과세와 종합과세를 비교해 유리한 쪽을 보여 줍니다. 건보료는 피부양자 소득요건(연 2,000만 원) 초과 시 지역가입자 소득분(공적연금 50% × 7.19% + 장기요양 13.14%)만 계산했고 재산분·경감은 빠져 있습니다. 실제 세액은 공단·국세청 고지로 확인하세요.`}function $(){ue(),pe()}function he(){K(),ce(),me(),le(W.tab===`pension`?`pension`:`yearend`),se(),$(),fe().catch(()=>{})}he();
+</script>
+    <style>
+:root{--bg:#f7f4ec;--surface:#fff;--surface-2:#f0ece1;--text:#1b1a17;--muted:#6d6860;--border:#e3ddcf;--accent:#b97a1c;--accent-strong:#8c5a0e;--accent-soft:#fbf0da;--ok:#1f7a4d;--ok-soft:#e7f5ed;--warn:#9a6410;--warn-soft:#fdf3e0;--danger:#b8342a;--danger-soft:#fdecea;--shadow:0 2px 10px #1b1a170f}@media (prefers-color-scheme:dark){:root{--bg:#141310;--surface:#1e1c18;--surface-2:#27241e;--text:#f2efe7;--muted:#a6a094;--border:#34302a;--accent:#efb45a;--accent-strong:#f6c97e;--accent-soft:#efb45a24;--ok:#56c08c;--ok-soft:#56c08c24;--warn:#e5b262;--warn-soft:#e5b26224;--danger:#f07a70;--danger-soft:#f07a7024;--shadow:0 2px 12px #00000061}}*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:anywhere;margin:0;padding:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Malgun Gothic,sans-serif}.wrap{max-width:560px;padding:calc(14px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom));margin:0 auto}header{justify-content:space-between;align-items:flex-start;gap:6px 10px;margin-bottom:10px;display:flex}.head-text{flex:auto;min-width:0}.title{letter-spacing:-.035em;white-space:nowrap;margin:0;font-size:clamp(15px,4.35vw,19px);font-weight:800;line-height:1.3}.sub{color:var(--muted);margin-top:3px;font-size:11.5px;line-height:1.35}.badge{background:var(--accent-soft);color:var(--accent-strong);white-space:nowrap;border-radius:6px;flex:none;padding:4px 8px;font-size:11px;font-weight:800}.tabs{background:var(--surface-2);border-radius:12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:12px;padding:4px;display:grid}.tab-btn{color:var(--muted);cursor:pointer;white-space:nowrap;letter-spacing:-.02em;text-overflow:ellipsis;background:0 0;border:0;border-radius:9px;min-width:0;padding:9px 4px;font-family:inherit;font-size:clamp(12px,3.55vw,14px);font-weight:700;overflow:hidden}.tab-btn.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}.panel{display:none}.panel.active{display:block}.summary{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:16px;margin-bottom:12px;padding:14px 15px}.summary-label{color:var(--muted);font-size:12.5px;font-weight:600}.summary-amount{letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:2px;font-size:clamp(25px,8vw,33px);font-weight:800;line-height:1.2}.summary-amount.is-refund{color:var(--ok)}.summary-amount.is-due{color:var(--danger)}.summary-sub{color:var(--muted);margin-top:4px;font-size:11.5px;line-height:1.4}.summary-split{border-top:1px dashed var(--border);grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px;padding-top:11px;display:grid}.split{background:var(--surface-2);border-radius:10px;min-width:0;padding:8px 10px}.split span{color:var(--muted);white-space:nowrap;text-overflow:ellipsis;font-size:11px;display:block;overflow:hidden}.split b{white-space:nowrap;font-variant-numeric:tabular-nums;margin-top:3px;font-size:clamp(13px,4vw,15px);font-weight:700;display:block}.card{background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:14px;margin-bottom:11px;padding:13px 14px}.card h2{letter-spacing:-.02em;flex-wrap:nowrap;align-items:center;gap:6px;margin:0 0 10px;font-size:13.5px;font-weight:800;line-height:1.3;display:flex}.badge-soft{background:var(--accent-soft);color:var(--accent-strong);white-space:nowrap;border-radius:6px;margin-left:auto;padding:3px 6px;font-size:10.5px;font-weight:700}.field{margin-bottom:12px;display:block}.field:last-child{margin-bottom:0}.flabel{color:var(--muted);margin-bottom:5px;font-size:12px;font-weight:600;line-height:1.35;display:block}.flabel em{opacity:.8;font-size:10.5px;font-style:normal}.input-wrap{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;align-items:center;gap:6px;padding:0 10px;display:flex}.input-wrap:focus-within{border-color:var(--accent);background:var(--surface)}.input-wrap input{width:100%;min-width:0;color:var(--text);font-variant-numeric:tabular-nums;text-align:right;-webkit-appearance:textfield;appearance:textfield;background:0 0;border:0;outline:none;flex:auto;padding:10px 0;font-family:inherit;font-size:16px;font-weight:700}.input-wrap input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.input-wrap input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.input-wrap input::placeholder{color:var(--muted);font-size:13px;font-weight:500}.unit{color:var(--muted);flex:none;font-size:12px}.hint{color:var(--muted);margin-top:4px;font-size:11px;line-height:1.35;display:block}.grid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;display:grid}.stepper{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;align-items:center;display:flex;overflow:hidden}.stepper button{width:32px;height:38px;color:var(--accent-strong);cursor:pointer;background:0 0;border:0;flex:0 0 32px;font-family:inherit;font-size:18px;font-weight:700;line-height:1}.stepper button:active{background:var(--accent-soft)}.stepper input{border:0;border-left:1px solid var(--border);border-right:1px solid var(--border);width:100%;min-width:0;color:var(--text);text-align:center;-webkit-appearance:textfield;appearance:textfield;background:0 0;outline:none;flex:auto;padding:9px 0;font-family:inherit;font-size:16px;font-weight:700}.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.age-line{align-items:center;gap:10px;display:flex}.age-line input[type=range]{min-width:0;accent-color:var(--accent);flex:auto;height:26px}.age-out{color:var(--accent-strong);background:var(--accent-soft);white-space:nowrap;font-variant-numeric:tabular-nums;border-radius:8px;flex:none;padding:4px 8px;font-size:13px;font-weight:800}.seg{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:3px;display:grid}.seg button{color:var(--muted);cursor:pointer;white-space:nowrap;text-overflow:ellipsis;background:0 0;border:0;border-radius:7px;min-width:0;padding:8px 2px;font-family:inherit;font-size:12px;font-weight:700;overflow:hidden}.seg button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px #00000014}.note,.mini-line{color:var(--muted);margin:9px 0 0;font-size:11px;line-height:1.45}.mini-line{background:var(--surface-2);border-radius:8px;margin-top:11px;padding:7px 9px}.mini-line b{color:var(--accent-strong)}.ghost-btn{border:1px solid var(--border);color:var(--muted);cursor:pointer;white-space:nowrap;background:0 0;border-radius:8px;margin-top:4px;padding:7px 10px;font-family:inherit;font-size:11.5px;font-weight:700}.rows{display:block}.row-group{color:var(--accent-strong);letter-spacing:.02em;margin:12px 0 5px;font-size:10.5px;font-weight:800}.row-group:first-child{margin-top:0}.row{border-bottom:1px dashed var(--border);justify-content:space-between;align-items:baseline;gap:8px;padding:6px 0;font-size:12.5px;line-height:1.35;display:flex}.row:last-child{border-bottom:0}.row .k{min-width:0;color:var(--muted)}.row .v{font-variant-numeric:tabular-nums;white-space:nowrap;flex:none;font-weight:700}.row.minus .v{color:var(--danger)}.row.total{border-bottom:0;border-top:1px solid var(--border);margin-top:4px;padding-top:9px;font-size:13.5px}.row.total .k{color:var(--text);font-weight:700}.row.total .v{font-size:14.5px;font-weight:800}.row.emphasis .v{color:var(--ok)}.row.emphasis-due .v{color:var(--danger)}.tips,.alerts{gap:8px;display:grid}.tip,.alert{background:var(--surface-2);border-left:3px solid var(--border);border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5}.tip b,.alert b{font-weight:800}.tip.good,.alert.good{background:var(--ok-soft);border-left-color:var(--ok)}.tip.warn,.alert.warn{background:var(--warn-soft);border-left-color:var(--warn)}.tip.bad,.alert.bad{background:var(--danger-soft);border-left-color:var(--danger)}.tip.info,.alert.info{background:var(--accent-soft);border-left-color:var(--accent)}.reward-card{border:1px dashed var(--border);background:var(--surface-2);border-radius:10px;margin-top:10px;padding:10px}.reward-head{color:var(--muted);justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;line-height:1.4;display:flex}.reward-head span{min-width:0}.reward-head b{color:var(--text)}.reward-btn{background:var(--accent);color:#241a08;cursor:pointer;white-space:nowrap;border:0;border-radius:8px;flex:none;padding:7px 10px;font-family:inherit;font-size:11.5px;font-weight:800}.reward-btn:disabled{opacity:.6}.plan-list{gap:7px;margin-top:10px;display:grid}.plan-item{background:var(--surface);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45}.plan-item .t{font-weight:800}.plan-item .d{color:var(--muted);margin-top:2px;font-size:11.5px}.foot-note{color:var(--muted);margin:4px 2px 0;font-size:10.5px;line-height:1.55}.foot-note a{color:var(--accent-strong);border-bottom:1px dotted var(--accent);text-decoration:none}@media (max-width:340px){.wrap{padding-left:11px;padding-right:11px}.summary-amount{font-size:24px}.grid2{grid-template-columns:1fr}}
+
+</style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="head-text">
+          <h1 class="title">💰 연말정산·연금 계산기</h1>
+          <div class="sub" id="sub-line">2026년 귀속 세법 · 4대보험 요율 기준</div>
+        </div>
+        <span class="badge" id="head-badge">2026</span>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="yearend" role="tab" aria-selected="true">연말정산 환급</button>
+        <button class="tab-btn" data-tab="pension" role="tab" aria-selected="false">실수령 연금</button>
+      </div>
+
+      <!-- ───────────────── 탭 1: 연말정산 ───────────────── -->
+      <div class="panel active" id="panel-yearend" role="tabpanel">
+        <section class="summary">
+          <div class="summary-label" id="ye-label">예상 환급액</div>
+          <div class="summary-amount" id="ye-amount">0원</div>
+          <div class="summary-sub" id="ye-sub">결정세액 0원 · 기납부 0원</div>
+          <div class="summary-split">
+            <div class="split">
+              <span>결정세액 (국세)</span>
+              <b id="ye-final">0원</b>
+            </div>
+            <div class="split">
+              <span>지방소득세</span>
+              <b id="ye-local">0원</b>
+            </div>
+          </div>
+        </section>
+
+        <div class="card">
+          <h2>소득·가족</h2>
+          <label class="field">
+            <span class="flabel">총급여 (연, 비과세 제외)</span>
+            <span class="input-wrap">
+              <input id="ye-gross" type="number" inputmode="numeric" min="0" step="1000000" value="50000000" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-gross">5,000만 원</span>
+          </label>
+
+          <div class="grid2">
+            <div class="field">
+              <span class="flabel">부양가족 수 <em>(본인 제외)</em></span>
+              <div class="stepper">
+                <button type="button" data-step="dependents" data-delta="-1" aria-label="부양가족 줄이기">−</button>
+                <input id="ye-dependents" type="number" min="0" max="10" step="1" value="1" />
+                <button type="button" data-step="dependents" data-delta="1" aria-label="부양가족 늘리기">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel">자녀 수 <em>(20세 이하)</em></span>
+              <div class="stepper">
+                <button type="button" data-step="children" data-delta="-1" aria-label="자녀 줄이기">−</button>
+                <input id="ye-children" type="number" min="0" max="6" step="1" value="0" />
+                <button type="button" data-step="children" data-delta="1" aria-label="자녀 늘리기">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">자녀 수는 신용카드 공제 한도(2026년부터 자녀 1명당 +50만 원)에만 반영됩니다.</p>
+        </div>
+
+        <div class="card">
+          <h2>연금계좌 납입액 <span class="badge-soft" id="pension-rate-badge">16.5%</span></h2>
+          <label class="field">
+            <span class="flabel">연금저축 (연)</span>
+            <span class="input-wrap">
+              <input id="ye-pension" type="number" inputmode="numeric" min="0" step="1000000" value="6000000" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-pension">600만 원</span>
+          </label>
+          <label class="field">
+            <span class="flabel">IRP·DC 추가납입 (연)</span>
+            <span class="input-wrap">
+              <input id="ye-irp" type="number" inputmode="numeric" min="0" step="1000000" value="3000000" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-irp">300만 원</span>
+          </label>
+          <div class="mini-line" id="pension-room-line">연금저축 600만 + IRP 300만 = 900만 원까지 공제</div>
+        </div>
+
+        <div class="card">
+          <h2>카드 사용액 <span class="badge-soft" id="card-limit-badge">한도 300만</span></h2>
+          <label class="field">
+            <span class="flabel">신용카드 (연)</span>
+            <span class="input-wrap">
+              <input id="ye-credit" type="number" inputmode="numeric" min="0" step="1000000" value="15000000" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-credit">1,500만 원</span>
+          </label>
+          <label class="field">
+            <span class="flabel">체크카드·현금영수증 (연)</span>
+            <span class="input-wrap">
+              <input id="ye-debit" type="number" inputmode="numeric" min="0" step="1000000" value="5000000" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-debit">500만 원</span>
+          </label>
+          <div class="mini-line" id="card-threshold-line">총급여의 25%를 넘는 사용액부터 공제됩니다.</div>
+        </div>
+
+        <div class="card">
+          <h2>기납부세액</h2>
+          <label class="field">
+            <span class="flabel">원천징수로 낸 소득세 (연)</span>
+            <span class="input-wrap">
+              <input id="ye-prepaid" type="number" inputmode="numeric" min="0" step="10000" placeholder="비우면 자동 추정" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-prepaid">비우면 간이세액 수준으로 자동 추정합니다</span>
+          </label>
+          <button type="button" class="ghost-btn" id="ye-prepaid-reset">자동 추정으로 되돌리기</button>
+        </div>
+
+        <div class="card">
+          <h2>계산 내역</h2>
+          <div class="rows" id="ye-rows"></div>
+        </div>
+
+        <div class="card">
+          <h2>절세 포인트</h2>
+          <div class="tips" id="ye-tips"></div>
+          <div class="reward-card" id="reward-card" hidden>
+            <div class="reward-head">
+              <span>🎁 광고 한 편 보면 <b>맞춤 절세 플랜</b>을 만들어 드려요</span>
+              <button type="button" class="reward-btn" id="reward-btn">광고 보고 열기</button>
+            </div>
+            <div class="plan-list" id="plan-list" hidden></div>
+          </div>
+        </div>
+
+        <p class="foot-note" id="ye-foot"></p>
+      </div>
+
+      <!-- ───────────────── 탭 2: 실수령 연금 ───────────────── -->
+      <div class="panel" id="panel-pension" role="tabpanel">
+        <section class="summary">
+          <div class="summary-label">월 세후 실수령액</div>
+          <div class="summary-amount" id="pn-amount">0원</div>
+          <div class="summary-sub" id="pn-sub">세전 0원 · 세금 0원 · 건보료 0원</div>
+          <div class="summary-split">
+            <div class="split">
+              <span>월 세금</span>
+              <b id="pn-tax">0원</b>
+            </div>
+            <div class="split">
+              <span>월 건보료</span>
+              <b id="pn-health">0원</b>
+            </div>
+          </div>
+        </section>
+
+        <div class="card">
+          <h2>수령 조건</h2>
+          <div class="field">
+            <span class="flabel">수령 나이</span>
+            <div class="age-line">
+              <input id="pn-age" type="range" min="50" max="95" step="1" value="65" aria-label="수령 나이" />
+              <span class="age-out" id="pn-age-out">65세</span>
+            </div>
+            <span class="hint" id="hint-age">55세 미만은 연금소득세가 아닌 기타소득세 16.5%</span>
+          </div>
+
+          <label class="field">
+            <span class="flabel">국민연금 월 수령액 (세전)</span>
+            <span class="input-wrap">
+              <input id="pn-public" type="number" inputmode="numeric" min="0" step="100000" value="1000000" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-public">100만 원</span>
+          </label>
+
+          <label class="field">
+            <span class="flabel">연금저축·IRP 월 수령액 (세전)</span>
+            <span class="input-wrap">
+              <input id="pn-private" type="number" inputmode="numeric" min="0" step="100000" value="500000" />
+              <span class="unit">원</span>
+            </span>
+            <span class="hint" id="hint-private">50만 원</span>
+          </label>
+
+          <div class="grid2">
+            <div class="field">
+              <span class="flabel">부양가족 수 <em>(본인 제외)</em></span>
+              <div class="stepper">
+                <button type="button" data-step="pnDependents" data-delta="-1" aria-label="부양가족 줄이기">−</button>
+                <input id="pn-dependents" type="number" min="0" max="10" step="1" value="0" />
+                <button type="button" data-step="pnDependents" data-delta="1" aria-label="부양가족 늘리기">+</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="flabel">종신형 연금</span>
+              <div class="seg" id="seg-lifetime">
+                <button type="button" data-lifetime="false" class="active">아니요</button>
+                <button type="button" data-lifetime="true">종신형</button>
+              </div>
+            </div>
+          </div>
+          <p class="note">종신형은 사망할 때까지 받고 중도 해지할 수 없는 계약으로, 2026년 1월 1일 수령분부터 3.3%가 적용됩니다.</p>
+        </div>
+
+        <div class="card">
+          <h2>세금 계산</h2>
+          <div class="rows" id="pn-rows"></div>
+        </div>
+
+        <div class="card">
+          <h2>경계선 점검</h2>
+          <div class="alerts" id="pn-alerts"></div>
+        </div>
+
+        <p class="foot-note" id="pn-foot"></p>
+      </div>
+    </div>
+
+  </body>
+</html>
