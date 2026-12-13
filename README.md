@@ -120,8 +120,12 @@ pension-tax-calc-toss/
    VITE_AIT_INTERSTITIAL_AD_GROUP_ID=ait.v2.live....
    VITE_AIT_REWARDED_AD_GROUP_ID=ait.v2.live....
    ```
-2. 값이 없으면 `src/ads.js` 의 테스트 ID(`ait-ad-test-*`)가 쓰입니다.
-   현재 이 앱은 콘솔 등록 전이라 **테스트 ID 상태**입니다.
+2. 값이 없으면 `src/ads.js` 의 기본값이 쓰입니다. `src/ads.js` 에는 2026-12-14 콘솔에서 발급받은
+   실제 광고 그룹 ID가 들어 있습니다(같은 값을 `.env` 에도 넣어 두었습니다).
+   | 종류 | 광고 그룹 이름 | 광고 그룹 ID |
+   | --- | --- | --- |
+   | 전면형 | 연말정산 연금 전면형 1차 | `ait.v2.live.7c1ed9379647440b` |
+   | 리워드 | 연말정산 연금 리워드 1차 | `ait.v2.live.cd697d686752417c` |
 3. 광고 지점
    - 전면형: 탭 전환 시(같은 광고는 3분 간격)
    - 보상형: '맞춤 절세 플랜' 열기 — 브라우저·미지원 버전에서는 카드가 숨겨지고 계산만 동작

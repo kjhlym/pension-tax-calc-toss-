@@ -7,13 +7,14 @@
  *   화면의 기본 기능은 광고 없이 그대로 동작합니다.
  * - 광고 그룹 ID는 토스 콘솔 > 인앱 광고에서 발급한 값을 .env 에 넣어 쓰세요.
  *   (.env 는 .gitignore 로 제외되어 저장소에 올라가지 않습니다)
- *   ※ 이 앱은 아직 콘솔에 등록·광고 그룹 발급 전이라 테스트 ID를 기본값으로 둡니다.
+ *   아래 기본값은 2026-12-14 앱인토스 콘솔(워크스페이스 48417)에서 발급받은 실제 광고 그룹입니다.
+ *   (전면형 '연말정산 연금 전면형 1차' / 리워드 '연말정산 연금 리워드 1차')
  */
 const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};
 
 export const AD_GROUP_IDS = {
-  interstitial: env.VITE_AIT_INTERSTITIAL_AD_GROUP_ID || 'ait-ad-test-interstitial-id',
-  rewarded: env.VITE_AIT_REWARDED_AD_GROUP_ID || 'ait-ad-test-rewarded-id',
+  interstitial: env.VITE_AIT_INTERSTITIAL_AD_GROUP_ID || 'ait.v2.live.7c1ed9379647440b',
+  rewarded: env.VITE_AIT_REWARDED_AD_GROUP_ID || 'ait.v2.live.cd697d686752417c',
 };
 
 /** 광고 노출 정책: 같은 종류의 광고는 이 간격 안에서 다시 띄우지 않습니다. */
