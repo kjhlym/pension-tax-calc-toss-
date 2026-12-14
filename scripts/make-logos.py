@@ -96,10 +96,9 @@ def draw_logo(top, bottom, coin_outer, coin_inner, mark, label, ring, label_colo
         stroke_fill=label_color or mark,
     )
 
-    # 모서리 둥글게
-    mask = rounded_mask(OUT, 128, S)
-    img.putalpha(mask)
-    return img.resize((OUT, OUT), Image.LANCZOS)
+    # 배경 모서리 둥글게 처리하지 않습니다(콘솔 반려 사유 반영).
+    # 앱 로고는 4면 끝까지 채운 불투명 정사각형이어야 하며, 라운딩은 토스 앱이 표시할 때 적용합니다.
+    return img.convert("RGB").resize((OUT, OUT), Image.LANCZOS)
 
 
 def main():
@@ -114,7 +113,7 @@ def main():
         label="연말정산·연금",
         ring=(255, 236, 196),
     )
-    light.save(ASSETS / "app-logo-600.png")
+    light.save(ASSETS / "app-logo-600.png", format="PNG")
 
     dark = draw_logo(
         top=(26, 23, 18),
@@ -126,7 +125,7 @@ def main():
         ring=(255, 226, 172),
         label_color=(243, 213, 166),
     )
-    dark.save(ASSETS / "app-logo-600-dark.png")
+    dark.save(ASSETS / "app-logo-600-dark.png", format="PNG")
 
     for name in ("app-logo-600.png", "app-logo-600-dark.png"):
         with Image.open(ASSETS / name) as im:

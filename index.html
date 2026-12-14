@@ -27,6 +27,15 @@
         <button class="tab-btn" data-tab="pension" role="tab" aria-selected="false">연금 실수령 참고</button>
       </div>
 
+      <!-- 광고 안내: 전면 광고가 열릴 수 있는 지점을 탭 바로 아래에서 미리 알립니다. -->
+      <p class="ad-notice" id="ad-notice" hidden>
+        <span class="ad-tag">광고</span>
+        <span>
+          탭을 옮기면 <b>전면 광고</b>가 표시될 수 있어요. 광고를 닫으면 보던 계산 화면으로
+          바로 돌아옵니다.
+        </span>
+      </p>
+
       <!-- ───────────── 탭 1: 월급 실수령 참고 ───────────── -->
       <div class="panel active" id="panel-yearend" role="tabpanel">
         <section class="summary">
@@ -145,6 +154,10 @@
               <span>🎁 광고 한 편 보면 <b>내 조건 맞춤 참고안</b>을 만들어 드려요</span>
               <button type="button" class="reward-btn" id="reward-btn">광고 보고 열기</button>
             </div>
+            <div class="reward-hint">
+              버튼을 누르면 보상형 광고가 열려요. 끝까지 보면 참고안이 열리고, 광고를 못 보는
+              환경에서는 이 카드가 숨겨진 채 계산만 동작합니다.
+            </div>
             <div class="plan-list" id="plan-list" hidden></div>
           </div>
         </div>
@@ -232,6 +245,9 @@
         <p class="foot-note" id="pn-foot"></p>
       </div>
     </div>
+
+    <!-- 광고가 곧 열린다는 것을 알려 주는 안내 띠 -->
+    <div class="ad-toast" id="ad-toast" role="status" aria-live="polite" hidden></div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
