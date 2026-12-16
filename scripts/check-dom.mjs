@@ -56,8 +56,16 @@ eq('기본 지방소득세', text('ye-local'), '93,245원');
 ok('계산 내역 렌더', $('ye-rows').innerHTML.includes('과세표준'));
 ok('절세 포인트 렌더', $('ye-tips').innerHTML.includes('연금계좌'));
 ok('연금 탭 렌더', $('pn-amount').textContent.trim().length > 0);
-ok('광고 카드 기본 숨김(브라우저)', $('reward-card').hidden === true);
 ok('계산 내역에 요율 문구', $('ye-tips').innerHTML.includes('9.5%'));
+
+/* 1-b. 광고 안내 UI (2026-12-16 반려 대응: 광고는 명시적 CTA로만) */
+ok('광고 카드 기본 숨김(브라우저·미지원)', $('reward-card').hidden === true);
+ok('전면 광고 안내 띠 기본 숨김', $('ad-toast').hidden === true);
+ok('광고 안내 문구에 CTA 명시', $('ad-notice').textContent.includes('광고 보고 맞춤 참고안 열기'));
+ok('광고 안내 문구에 자동 노출 없음 명시', $('ad-notice').textContent.includes('광고가 나오지 않아요'));
+ok('리워드 버튼 문구에 광고 표시', $('reward-btn').textContent.includes('📺') && $('reward-btn').textContent.includes('광고'));
+ok('리워드 안내는 버튼 바로 아래', $('reward-btn').nextElementSibling === $('reward-hint'));
+ok('리워드 안내에 광고 시청 조건 표시', $('reward-hint').textContent.includes('광고 한 편을 끝까지'));
 
 /* 2. 입력 반응: 총급여 8,000만 */
 const gross = $('ye-gross');

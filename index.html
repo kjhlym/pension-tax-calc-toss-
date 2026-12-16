@@ -27,12 +27,13 @@
         <button class="tab-btn" data-tab="pension" role="tab" aria-selected="false">연금 실수령 참고</button>
       </div>
 
-      <!-- 광고 안내: 전면 광고가 열릴 수 있는 지점을 탭 바로 아래에서 미리 알립니다. -->
+      <!-- 광고 안내: 광고가 언제 재생되는지 처음부터 알 수 있도록 탭 바로 아래에 둡니다.
+           광고를 쓸 수 없는 브라우저 미리보기에서는 숨겨집니다. -->
       <p class="ad-notice" id="ad-notice" hidden>
         <span class="ad-tag">광고</span>
         <span>
-          탭을 옮기면 <b>전면 광고</b>가 표시될 수 있어요. 광고를 닫으면 보던 계산 화면으로
-          바로 돌아옵니다.
+          이 앱에는 광고가 있어요. 광고는 계산 결과 아래 <b>‘📺 광고 보고 맞춤 참고안 열기’ 버튼</b>을
+          눌렀을 때만 보상형 광고 한 편이 재생됩니다. 탭 이동·입력·계산에서는 광고가 나오지 않아요.
         </span>
       </p>
 
@@ -149,15 +150,17 @@
         <div class="card">
           <h2>참고 포인트</h2>
           <div class="tips" id="ye-tips"></div>
+          <!-- 보상형 광고 위치: 광고는 아래 버튼을 눌렀을 때만 재생됩니다.
+               안내 문구는 버튼 바로 아래에 두고, 광고를 못 보는 환경에서는 카드 자체가 숨겨집니다. -->
           <div class="reward-card" id="reward-card" hidden>
             <div class="reward-head">
-              <span>🎁 광고 한 편 보면 <b>내 조건 맞춤 참고안</b>을 만들어 드려요</span>
-              <button type="button" class="reward-btn" id="reward-btn">광고 보고 열기</button>
+              <span>🎁 광고 한 편을 보면 <b>내 조건 맞춤 참고안</b>을 만들어 드려요</span>
             </div>
-            <div class="reward-hint">
-              버튼을 누르면 보상형 광고가 열려요. 끝까지 보면 참고안이 열리고, 광고를 못 보는
-              환경에서는 이 카드가 숨겨진 채 계산만 동작합니다.
-            </div>
+            <button type="button" class="reward-btn" id="reward-btn">📺 광고 보고 맞춤 참고안 열기</button>
+            <p class="reward-hint" id="reward-hint">
+              광고 한 편을 끝까지 보면 참고안이 열려요. 광고를 중간에 닫아도 계산 결과는 그대로
+              남아 있고, 참고안은 하루 한 번만 광고로 열 수 있어요.
+            </p>
             <div class="plan-list" id="plan-list" hidden></div>
           </div>
         </div>

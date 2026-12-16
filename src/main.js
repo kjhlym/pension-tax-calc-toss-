@@ -202,14 +202,15 @@ function bindInputs() {
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
+      // [광고 없음] 탭 이동은 자유롭게. 전면 광고는 띄우지 않습니다.
+      // (2026-12-16 심사 반려: "유저가 예상하기 어려운 시점에 광고가 노출돼요" → 자동 전면 광고 제거,
+      //  광고는 아래 보상형 카드의 명시적 CTA로만 재생합니다.)
       switchTab(btn.dataset.tab);
-      showTabInterstitial();
     });
   });
 }
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
+/** 광고 상태를 알려 주는 안내 띠(오류·준비 중). 자동으로 광고를 띄우지 않습니다. */
 function showAdToast(text) {
   const el = $('ad-toast');
   if (!el) return;
@@ -220,19 +221,6 @@ function showAdToast(text) {
 function hideAdToast() {
   const el = $('ad-toast');
   if (el) el.hidden = true;
-}
-
-/**
- * 탭을 옮길 때의 전면 광고.
- * - 광고가 실제로 열릴 때만 동작하고, 열기 직전에 "잠시 후 전면 광고가 표시됩니다" 안내를 먼저 보여 줍니다.
- * - 광고를 닫으면 보던 계산 화면으로 그대로 돌아옵니다.
- */
-async function showTabInterstitial() {
-  if (!ads.willShowInterstitial()) return;
-  showAdToast('잠시 후 전면 광고가 표시됩니다 · 광고를 닫으면 보던 화면으로 돌아옵니다');
-  await sleep(1200);
-  await ads.showInterstitialIfDue();
-  hideAdToast();
 }
 
 function paintLifetimeSeg() {
@@ -472,6 +460,29 @@ function renderPlan(r) {
   list.hidden = false;
 }
 
+/* ─────────────── 보상형 광고: 내 조건 맞춤 참고안 ───────────────
+ * 2026-12-16 심사 반려("유저가 예상하기 어려운 시점에 광고가 노출돼요") 대응:
+ *  - 전면 광고를 자동으로 띄우지 않습니다(탭 이동·입력·계산에는 광고 없음).
+ *  - 광고는 이 카드의 '📺 광고 보고 맞춤 참고안 열기' 버튼을 누를 때만, 보상형 한 편만 재생됩니다.
+ *  - 버튼 바로 아래 안내 문구로 광고가 언제·얼마나 나오는지 미리 알립니다.
+ */
+
+const REWARD_LABEL = '📺 광고 보고 맞춤 참고안 열기';
+const REWARD_HINT =
+  '광고 한 편을 끝까지 보면 참고안이 열려요. 광고를 중간에 닫아도 계산 결과는 그대로 남아 있고, 참고안은 하루 한 번만 광고로 열 수 있어요.';
+const UNLOCKED_HINT =
+  '오늘의 참고안이 열려 있어요. 참고안은 하루 한 번, 보상형 광고 한 편으로 열립니다.';
+
+function paintRewardState() {
+  const btn = $('reward-btn');
+  const hint = $('reward-hint');
+  if (!btn) return;
+  btn.hidden = Boolean(planUnlocked);
+  btn.disabled = false;
+  btn.textContent = REWARD_LABEL;
+  if (hint) hint.textContent = planUnlocked ? UNLOCKED_HINT : REWARD_HINT;
+}
+
 async function initAds() {
   const card = $('reward-card');
   const btn = $('reward-btn');
@@ -481,7 +492,7 @@ async function initAds() {
     // 브라우저 미리보기·광고 미지원 토스 앱: 광고 카드를 숨기고 계산만 제공합니다.
     if (planUnlocked) {
       card.hidden = false;
-      btn.hidden = true;
+      paintRewardState();
       renderPlan();
     } else {
       card.hidden = true;
@@ -490,15 +501,11 @@ async function initAds() {
   }
 
   card.hidden = false;
-  // 광고가 열릴 수 있는 지점(탭 전환)을 탭 바로 아래 안내로 미리 알려 줍니다.
+  // 광고가 언제 나오는지 앱을 열자마자 알 수 있게 탭 아래 안내를 보입니다.
   const notice = $('ad-notice');
   if (notice) notice.hidden = false;
-  if (planUnlocked) {
-    btn.textContent = '오늘 다시 보기';
-    renderPlan();
-  }
-  ads.preload('interstitial');
   ads.preload('rewarded');
+  paintRewardState();
 
   btn.addEventListener('click', async () => {
     btn.disabled = true;
@@ -508,14 +515,16 @@ async function initAds() {
       planUnlocked = true;
       store.set(K.plan, todayKey());
       renderPlan();
-      btn.textContent = '오늘 다시 보기';
+      paintRewardState();
     } else {
+      btn.disabled = false;
       btn.textContent = '광고를 볼 수 없어요';
+      showAdToast('광고를 재생하지 못했어요. 잠시 후 버튼을 다시 눌러 주세요.');
       setTimeout(() => {
-        btn.textContent = planUnlocked ? '오늘 다시 보기' : '광고 보고 열기';
-      }, 1800);
+        hideAdToast();
+        paintRewardState();
+      }, 2200);
     }
-    btn.disabled = false;
   });
 }
 

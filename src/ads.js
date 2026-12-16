@@ -3,6 +3,10 @@
  * ------------------------------------------------------------------
  * - SDK: @apps-in-toss/web-framework 3.x 의 Ads.loadFullScreenAd / Ads.showFullScreenAd
  *   (전면형·보상형이 같은 API를 쓰고, 광고 그룹 ID로 종류가 정해집니다)
+ * - 이 앱은 보상형만 사용합니다. 전면형 함수는 남아 있지만 자동 노출에 쓰지 않습니다.
+ *   (2026-12-16 심사 반려 "유저가 예상하기 어려운 시점에 광고가 노출돼요" 이후 탭 전환 등
+ *    사용자가 예상하기 어려운 지점에서 전면 광고를 띄우지 않기로 했습니다. 광고는 화면의
+ *    명시적 CTA 버튼(📺 광고 보고 맞춤 참고안 열기)을 눌렀을 때만 재생됩니다.)
  * - 브라우저(개발 모드)나 광고가 지원되지 않는 토스 앱 버전에서는 조용히 비활성화되고,
  *   화면의 기본 기능은 광고 없이 그대로 동작합니다.
  * - 광고 그룹 ID는 토스 콘솔 > 인앱 광고에서 발급한 값을 .env 에 넣어 쓰세요.
@@ -133,7 +137,7 @@ export function createAdManager({ interstitialId = AD_GROUP_IDS.interstitial, re
     });
   }
 
-  /** 탭 전환처럼 자연스러운 지점에서만, 간격을 지켜 전면 광고를 띄웁니다. */
+  /** 탭 전환처럼 자연스러운 지점에서만, 간격을 지켜 전면 광고를 띄웁니다. (이 앱에서는 자동 노출에 쓰지 않음) */
   async function showInterstitialIfDue(minGapMs = MIN_GAP_MS) {
     if (Date.now() - state.lastShown.interstitial < minGapMs) return false;
     const result = await show('interstitial');
